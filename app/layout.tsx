@@ -40,6 +40,9 @@ export const metadata: Metadata = {
     "rembourrage de gaines coupe-feu",
     "protection incendie Suisse romande",
   ],
+  verification: {
+    google: "sq7upoM6w7GM9GLu6Frz3QZYhf3vjFZm_hROapcoH4Q",
+  },
   robots: {
     index: true,
     follow: true,
