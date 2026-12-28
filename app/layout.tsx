@@ -47,6 +47,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: "/icon.svg",
+  },
   openGraph: {
     title: "Protection incendie & coupe-feu dans le Vaud | TI Rénovations",
     description:
