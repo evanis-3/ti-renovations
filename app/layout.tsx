@@ -13,10 +13,10 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Protection incendie & coupe-feu dans le Vaud | TI Rénovations",
+  title: "TI Rénovations / Protection incendie",
   description:
     "Spécialiste expérimenté en pose de protections incendie, compartimentage coupe-feu et peinture intumescente à Saint-Prex et partout dans le canton de Vaud. Un interlocuteur dédié, sans sous-traitance.",
-  metadataBase: new URL("https://ti-renovations.ch"),
+  metadataBase: new URL("https://ti-renovations.vercel.app"),
   alternates: {
     canonical: "/",
   },
@@ -47,11 +47,8 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
-  icons: {
-    icon: "/icon.svg",
-  },
   openGraph: {
-    title: "Protection incendie & coupe-feu dans le Vaud | TI Rénovations",
+    title: "TI Rénovations / Protection incendie",
     description:
       "Un spécialiste expérimenté intervient à Saint-Prex et partout dans le canton de Vaud.",
     locale: "fr_CH",
@@ -61,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Protection incendie & coupe-feu dans le Vaud | TI Rénovations",
+    title: "TI Rénovations / Protection incendie",
     description:
       "Pose de protections incendie et compartimentage coupe-feu à Saint-Prex et partout dans le canton de Vaud, sans sous-traitance.",
   },
@@ -71,8 +68,8 @@ const businessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "TI Rénovations",
-  url: "https://ti-renovations.ch",
-  image: "https://ti-renovations.ch/WhatsApp%20Image%202026-12-28%20at%2011.41.49.jpeg",
+  url: "https://ti-renovations.vercel.app",
+  image: "https://ti-renovations.vercel.app/WhatsApp%20Image%202026-12-28%20at%2011.41.49.jpeg",
   description:
     "Spécialiste expérimenté en exécution et pose de protections incendie, compartimentage coupe-feu et peinture intumescente à Saint-Prex, dans le canton de Vaud et en Suisse romande. Intervention personnelle sur chaque chantier, sans sous-traitance.",
   telephone: "+41797749172",

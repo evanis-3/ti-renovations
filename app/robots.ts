@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://ti-renovations.ch/sitemap.xml",
+    sitemap: "https://ti-renovations.vercel.app/sitemap.xml",
   };
 }
