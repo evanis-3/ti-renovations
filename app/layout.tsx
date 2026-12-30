@@ -13,7 +13,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "TI Rénovations / Protection incendie",
+  title: "Ti Renovations / protection incendie",
   description:
     "Spécialiste expérimenté en pose de protections incendie, compartimentage coupe-feu et peinture intumescente à Saint-Prex et partout dans le canton de Vaud. Un interlocuteur dédié, sans sous-traitance.",
   metadataBase: new URL("https://ti-renovations.vercel.app"),
@@ -48,17 +48,17 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "TI Rénovations / Protection incendie",
+    title: "Ti Renovations / protection incendie",
     description:
       "Un spécialiste expérimenté intervient à Saint-Prex et partout dans le canton de Vaud.",
     locale: "fr_CH",
     type: "website",
-    siteName: "TI Rénovations",
+    siteName: "Ti Renovations",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "TI Rénovations / Protection incendie",
+    title: "Ti Renovations / protection incendie",
     description:
       "Pose de protections incendie et compartimentage coupe-feu à Saint-Prex et partout dans le canton de Vaud, sans sous-traitance.",
   },
@@ -67,9 +67,9 @@ export const metadata: Metadata = {
 const businessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: "TI Rénovations",
+  name: "Ti Renovations",
   url: "https://ti-renovations.vercel.app",
-  image: "https://ti-renovations.vercel.app/WhatsApp%20Image%202026-12-28%20at%2011.41.49.jpeg",
+  image: "https://ti-renovations.vercel.app/logo-ti-renovations.jpeg",
   description:
     "Spécialiste expérimenté en exécution et pose de protections incendie, compartimentage coupe-feu et peinture intumescente à Saint-Prex, dans le canton de Vaud et en Suisse romande. Intervention personnelle sur chaque chantier, sans sous-traitance.",
   telephone: "+41797749172",

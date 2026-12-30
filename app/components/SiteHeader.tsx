@@ -19,7 +19,7 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a className="brand" href="#accueil" aria-label="TI Rénovations, accueil">
+        <a className="brand" href="#accueil" aria-label="Ti Renovations, accueil">
           <TiLogo />
         </a>
         <button

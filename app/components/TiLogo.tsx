@@ -1,5 +1,5 @@
 import Image from "next/image";
-import logoImage from "../../public/WhatsApp Image 2026-12-28 at 11.41.49.jpeg";
+import logoImage from "../../public/logo-ti-renovations.jpeg";
 
 export default function TiLogo() {
   return (
@@ -7,7 +7,7 @@ export default function TiLogo() {
       <div className="h-16 overflow-hidden">
         <Image
           src={logoImage}
-          alt="TI Rénovations"
+          alt="Ti Renovations"
           className="h-24 w-auto object-cover object-top mix-blend-lighten contrast-150 brightness-150"
         />
       </div>
