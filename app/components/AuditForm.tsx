@@ -1,38 +1,48 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 
 export default function AuditForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const sending = useRef(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const fields = [
-      `Nom / Société : ${formData.get("name")}`,
-      `Profil : ${formData.get("clientType")}`,
-      `Téléphone : ${formData.get("phone")}`,
-      `E-mail : ${formData.get("email")}`,
-      `Prestation : ${formData.get("service") || "Non précisée"}`,
-      "",
-      `Message : ${formData.get("message") || "Aucun message"}`,
-    ];
-    const subject = encodeURIComponent("Demande de devis — TI Rénovations");
-    const body = encodeURIComponent(fields.join("\n"));
+    if (sending.current) return;
 
-    setSubmitted(true);
-    window.location.href = `mailto:ti-renovations@bluewin.ch?subject=${subject}&body=${body}`;
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    if (!accessKey) {
+      setStatus("error");
+      return;
+    }
+
+    const formData = new FormData(event.currentTarget);
+    formData.set("access_key", accessKey);
+    formData.set("subject", "Demande de devis — TI Rénovations");
+
+    sending.current = true;
+    setStatus("sending");
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const result = await response.json();
+      setStatus(response.ok && result.success === true ? "success" : "error");
+    } catch {
+      setStatus("error");
+    } finally {
+      sending.current = false;
+    }
   }
 
-  if (submitted) {
+  if (status === "success") {
     return (
       <div className="form-confirmation" role="status" aria-live="polite">
         <span className="confirmation-check">✓</span>
-        <p className="eyebrow">Votre demande est prête</p>
-        <h3>Merci pour votre confiance.</h3>
-        <p>Votre application de messagerie s’ouvre avec les détails de votre demande. Envoyez le courriel pour nous la transmettre.</p>
-        <a href="mailto:ti-renovations@bluewin.ch">Écrire directement à TI Rénovations ↗</a>
-        <button type="button" className="form-reset" onClick={() => setSubmitted(false)}>Modifier ma demande</button>
+        <p className="eyebrow">Demande envoyée</p>
+        <h3>Merci pour votre contiance, votre demande a bien été envoyée</h3>
+        <button type="button" className="form-reset" onClick={() => setStatus("idle")}>Envoyer une autre demande</button>
       </div>
     );
   }
@@ -86,9 +96,11 @@ export default function AuditForm() {
         Message
         <textarea name="message" rows={4} placeholder="Décrivez le chantier et les travaux souhaités..." />
       </label>
-      <button className="button button-red form-submit" type="submit">
-        Envoyer ma demande de devis <span aria-hidden="true">↗</span>
+      <button className="button button-red form-submit" type="submit" disabled={status === "sending"}>
+        {status === "sending" ? "Envoi en cours…" : "Envoyer ma demande de devis"} <span aria-hidden="true">↗</span>
       </button>
+      {status === "sending" && <p className="form-note" role="status">Envoi de votre demande en cours…</p>}
+      {status === "error" && <p className="form-error" role="alert">L’envoi a échoué. Veuillez réessayer ou nous contacter directement.</p>}
       <p className="form-note">Vos informations sont utilisées uniquement pour répondre à votre demande.</p>
     </form>
   );
