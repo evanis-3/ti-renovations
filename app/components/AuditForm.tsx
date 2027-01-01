@@ -41,7 +41,7 @@ export default function AuditForm() {
       <div className="form-confirmation" role="status" aria-live="polite">
         <span className="confirmation-check">✓</span>
         <p className="eyebrow">Demande envoyée</p>
-        <h3>Merci pour votre contiance, votre demande a bien été envoyée</h3>
+        <h3>Merci pour votre confiance, votre demande a bien été envoyée</h3>
         <button type="button" className="form-reset" onClick={() => setStatus("idle")}>Envoyer une autre demande</button>
       </div>
     );
