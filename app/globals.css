@@ -1373,6 +1373,18 @@ p {
   border: 0;
 }
 
+.form-submit:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.form-error {
+  margin: 12px 0 0;
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 .form-note {
   margin: 12px 0 0;
   color: var(--muted);
